@@ -202,14 +202,14 @@
     {
         "url": "https://raw.githubusercontent.com/khalsatorrent-droid/watchuuxxx/builds/FamilyPornHD.cs3",
         "status": 1,
-        "version": 14,
+        "version": 15,
         "name": "FamilyPornHD",
         "internalName": "FamilyPornHD",
         "authors": [
             "khalsatorrent-droid"
         ],
         "description": "Family-themed HD videos from familypornhd.com - latest, categories and search",
-        "fileSize": 93648,
+        "fileSize": 95585,
         "repositoryUrl": "https://github.com/khalsatorrent-droid/watchuuxxx",
         "language": "en",
         "tvTypes": [
@@ -217,7 +217,7 @@
         ],
         "iconUrl": "https://familypornhd.com/wp-content/uploads/2024/07/cropped-favicon-192x192.png",
         "apiVersion": 1,
-        "fileHash": "sha256-b4687f4699652c3861458939aeb0d8d232e1aeee88bf58afc87a31f557723ab7"
+        "fileHash": "sha256-f4a7ce4f56fb4d7d9a39182dfc2efd46d108fca2fa6fbb40b8f535b3873dd464"
     },
     {
         "url": "https://raw.githubusercontent.com/khalsatorrent-droid/watchuuxxx/builds/Freeuseporn.cs3",
@@ -308,7 +308,7 @@
         "authors": [
             "khalsatorrent-droid"
         ],
-        "description": "Latest free porn videos from latestpornvideo.com \u2014 streaming via luluvido / hanerix embeds",
+        "description": "Latest free porn videos from latestpornvideo.com — streaming via luluvido / hanerix embeds",
         "fileSize": 63815,
         "repositoryUrl": "https://github.com/khalsatorrent-droid/watchuuxxx",
         "language": "en",
@@ -568,7 +568,7 @@
         "authors": [
             "khalsatorrent-droid"
         ],
-        "description": "Watch HD videos from X-X-X.tube \u2014 Featured, Latest, Top Rated, Most Popular and paginated search",
+        "description": "Watch HD videos from X-X-X.tube — Featured, Latest, Top Rated, Most Popular and paginated search",
         "fileSize": 70280,
         "repositoryUrl": "https://github.com/khalsatorrent-droid/watchuuxxx",
         "language": "en",
