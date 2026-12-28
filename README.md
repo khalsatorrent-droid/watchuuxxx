@@ -28,7 +28,7 @@ WatchuuXXX holds only the adult ones. Movies, TV, anime, music and live TV are i
 2. 🔗 Paste this link as the repository address:
 
    ```
-   https://raw.githubusercontent.com/khalsatorrent-droid/watchuxxx/main/repo.json
+   https://raw.githubusercontent.com/khalsatorrent-droid/watchuuxxx/main/repo.json
    ```
 
 3. 👁️ If the list looks empty, turn on **NSFW** in CloudStream's settings for the types of extensions it shows.
@@ -94,7 +94,7 @@ These extensions used to be in Watchuu. They get their updates from here now, so
 | ▶️ A video won't play | Pick another source from the list |
 | 🌐 Nothing loads at all | Your internet provider may block the site. Check your connection first |
 
-Still broken? [Open an issue](https://github.com/khalsatorrent-droid/watchuxxx/issues) 🐞 with the **extension's name** and **what you tapped**.
+Still broken? [Open an issue](https://github.com/khalsatorrent-droid/watchuuxxx/issues) 🐞 with the **extension's name** and **what you tapped**.
 
 ---
 

@@ -2,9 +2,9 @@
   "name": "WatchuuXXX",
   "description": "Adult (18+) CloudStream extensions, split off from Watchuu",
   "manifestVersion": 1,
-  "repositoryUrl": "https://github.com/khalsatorrent-droid/watchuxxx",
+  "repositoryUrl": "https://github.com/khalsatorrent-droid/watchuuxxx",
   "iconUrl": "https://github.com/khalsatorrent-droid.png",
   "pluginLists": [
-    "https://raw.githubusercontent.com/khalsatorrent-droid/watchuxxx/builds/plugins.json"
+    "https://raw.githubusercontent.com/khalsatorrent-droid/watchuuxxx/builds/plugins.json"
   ]
 }
