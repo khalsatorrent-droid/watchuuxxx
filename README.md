@@ -4,7 +4,7 @@
 
 ### Adult (18+) CloudStream extensions
 
-📖 **[Read the full guide](https://github.com/khalsatorrent-droid/watchuxxx/blob/main/README.md)**
+📖 **[Read the full guide](https://github.com/khalsatorrent-droid/watchuuxxx/blob/main/README.md)**
 
 </div>
 
@@ -16,7 +16,7 @@
 2. 🔗 Paste this link as the repository address:
 
    ```
-   https://raw.githubusercontent.com/khalsatorrent-droid/watchuxxx/main/repo.json
+   https://raw.githubusercontent.com/khalsatorrent-droid/watchuuxxx/main/repo.json
    ```
 
 3. 🧩 Open **WatchuuXXX** in the list and install the extensions you want.
@@ -25,5 +25,5 @@
 
 These are the finished extensions (`.cs3` files). You **don't need to download them by hand**: the link above does it for you.
 
-- 🤓 Looking for the code? It's on the [`main` branch](https://github.com/khalsatorrent-droid/watchuxxx/tree/main)
+- 🤓 Looking for the code? It's on the [`main` branch](https://github.com/khalsatorrent-droid/watchuuxxx/tree/main)
 - 🎬 Movies, TV, anime and music are in [Watchuu](https://github.com/khalsatorrent-droid/Watchuu)
