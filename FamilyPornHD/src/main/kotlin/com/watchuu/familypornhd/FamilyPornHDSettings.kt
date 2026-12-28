@@ -58,10 +58,6 @@ object FamilyPornHDSettings {
         get() = bool("auto_prompt", true)
         set(v) = put { putBoolean("auto_prompt", v) }
 
-    var stripWv: Boolean
-        get() = bool("strip_wv", true)
-        set(v) = put { putBoolean("strip_wv", v) }
-
     var lightweight: Boolean
         get() = bool("lightweight", false)
         set(v) = put { putBoolean("lightweight", v) }
@@ -211,9 +207,8 @@ object FamilyPornHDSettings {
 
         root.addView(header("Options"))
         val cbPrompt = CheckBox(act).apply { text = "Open solver window automatically when needed"; isChecked = autoPrompt }
-        val cbWv = CheckBox(act).apply { text = "Hide WebView marker in user agent (\"; wv\")"; isChecked = stripWv }
         val cbLight = CheckBox(act).apply { text = "Lightweight hidden browser (no images)"; isChecked = lightweight }
-        root.addView(cbPrompt); root.addView(cbWv); root.addView(cbLight)
+        root.addView(cbPrompt); root.addView(cbLight)
 
         root.addView(header("Hidden browser timeout (seconds)"))
         val etTimeout = field("35", timeoutSec.toString()).apply { inputType = InputType.TYPE_CLASS_NUMBER }
@@ -241,8 +236,7 @@ object FamilyPornHDSettings {
             .setPositiveButton("Save") { _, _ ->
                 (group.findViewById<RadioButton>(group.checkedRadioButtonId)?.tag as? Mode)?.let { mode = it }
                 autoPrompt = cbPrompt.isChecked
-                val uaChanged = stripWv != cbWv.isChecked || customUa != etUa.text.toString().trim()
-                stripWv = cbWv.isChecked
+                val uaChanged = customUa != etUa.text.toString().trim()
                 lightweight = cbLight.isChecked
                 timeoutSec = etTimeout.text.toString().toIntOrNull() ?: 35
                 customUa = etUa.text.toString()

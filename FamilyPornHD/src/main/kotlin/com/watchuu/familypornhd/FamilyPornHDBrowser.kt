@@ -29,6 +29,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import org.json.JSONObject
 
 /**
  * familypornhd.com sits behind Cloudflare ("Just a moment..." / Turnstile). Same bypass design as
@@ -42,6 +43,10 @@ import kotlinx.coroutines.withTimeoutOrNull
  */
 object FamilyPornHDBrowser {
     private const val IDLE_CLOSE_MS = 3 * 60_000L
+    private const val CHALLENGE_WAIT_MS = 12_000L
+    private const val CHALLENGE_JS =
+        "(function(){try{return /just a moment|attention required|security verification|un instant|einen moment/i.test(document.title)||" +
+            "!!document.querySelector('#challenge-form,#cf-challenge-running,#challenge-stage')}catch(e){return false}})()"
     private const val FALLBACK_UA =
         "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
 
@@ -76,17 +81,15 @@ object FamilyPornHDBrowser {
     /** One user agent for everything - cf_clearance is bound to it. */
     fun userAgent(): String {
         val custom = FamilyPornHDSettings.customUa
-        var ua = custom.ifBlank {
+        // The device's own WebView user agent, unchanged: a disguised one contradicts the client
+        // hints the WebView sends, and Cloudflare then repeats the check forever.
+        return custom.ifBlank {
             defaultUa ?: (try {
                 appContext?.let { WebSettings.getDefaultUserAgent(it) }
             } catch (_: Throwable) {
                 null
             } ?: FALLBACK_UA).also { defaultUa = it }
         }
-        if (custom.isBlank() && FamilyPornHDSettings.stripWv) {
-            ua = ua.replace("; wv)", ")").replace(" Version/4.0", "")
-        }
-        return ua
     }
 
     private fun applyManualCookie() {
@@ -166,7 +169,7 @@ object FamilyPornHDBrowser {
             (FamilyPornHDSettings.autoPrompt && (mode == FamilyPornHDSettings.Mode.AUTO || mode == FamilyPornHDSettings.Mode.CLOUDSTREAM))
         if (prompt) {
             trace.append("solver window; ")
-            if (solveInteractive(null)) {
+            if (solveInteractive(null, url)) {
                 direct(url, referer, trace)?.let { return done("solver + cookie", it) }
                 viaHidden(url, trace)?.let { return done("solver + hidden browser", it) }
             } else trace.append("not solved; ")
@@ -220,8 +223,36 @@ object FamilyPornHDBrowser {
             trace.append("hidden browser did not pass in ").append(FamilyPornHDSettings.timeoutSec).append("s; ")
             return null
         }
-        // once the hidden browser is cleared, the plain request carries the WebView's cf_clearance
-        return direct(url, home(), trace)
+        // Read the page from the browser that passed. Cloudflare can refuse a plain request even
+        // with the same cookie, because it does not look like the browser that earned it.
+        return viaPage(url, trace) ?: direct(url, home(), trace)
+    }
+
+    /** Loads [url] with a same-origin fetch() inside the cleared page. */
+    private suspend fun viaPage(url: String, trace: StringBuilder): String? {
+        val key = "p" + System.nanoTime()
+        val wv = webView ?: return null
+        lastUse = System.currentTimeMillis()
+        eval(
+            wv,
+            "(function(){window.__wt=window.__wt||{};fetch(${JSONObject.quote(url)},{credentials:'include'})" +
+                ".then(function(r){return r.text().then(function(t){window.__wt.$key={c:r.status,t:t}})})" +
+                ".catch(function(){window.__wt.$key={c:0,t:''}})})()"
+        )
+        val end = System.currentTimeMillis() + 20_000L
+        while (System.currentTimeMillis() < end) {
+            delay(250L)
+            val raw = eval(wv, "(function(){var r=window.__wt&&window.__wt.$key;if(!r)return null;delete window.__wt.$key;return r})()")
+            if (raw == null || raw == "null") continue
+            val answer = try { JSONObject(raw) } catch (_: Throwable) { return null }
+            val code = answer.optInt("c")
+            val body = answer.optString("t")
+            if (code in 200..299 && !isChallenge(code, body)) return body
+            trace.append("page fetch HTTP ").append(code).append("; ")
+            return null
+        }
+        trace.append("page fetch timed out; ")
+        return null
     }
 
     suspend fun test(): String {
@@ -265,14 +296,15 @@ object FamilyPornHDBrowser {
             mediaPlaybackRequiresUserGesture = true
             loadsImagesAutomatically = !light
             blockNetworkImage = light
-            userAgentString = userAgent()
+            // only touched for a pasted cookie, which is bound to the browser it came from
+            FamilyPornHDSettings.customUa.takeIf { it.isNotBlank() }?.let { userAgentString = it }
             mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
         }
         CookieManager.getInstance().setAcceptCookie(true)
         CookieManager.getInstance().setAcceptThirdPartyCookies(wv, true)
     }
 
-    private fun loadSite(wv: WebView) = wv.loadUrl(home(), mapOf("X-Requested-With" to ""))
+    private fun loadSite(wv: WebView, url: String = home()) = wv.loadUrl(url)
 
     // ------------------------------------------------------------------ hidden browser
 
@@ -291,7 +323,6 @@ object FamilyPornHDBrowser {
         val wv = webView ?: return
         webView = null
         try {
-            com.watchuu.common.WatchuuCf.release(wv)
             wv.stopLoading()
             wv.loadUrl("about:blank")
             wv.destroy()
@@ -327,6 +358,7 @@ object FamilyPornHDBrowser {
             scheduleIdleClose()
         }
         val end = System.currentTimeMillis() + timeoutMs
+        var challengedAt = 0L
         while (System.currentTimeMillis() < end) {
             if (pageReady(webView)) {
                 try {
@@ -335,7 +367,13 @@ object FamilyPornHDBrowser {
                 }
                 return@withLock true
             }
-            com.watchuu.common.WatchuuCf.nudge(webView)
+            // A check that is still there after a while wants a person: let the solver window open.
+            if (FamilyPornHDSettings.mode != FamilyPornHDSettings.Mode.HIDDEN) {
+                val now = System.currentTimeMillis()
+                if (eval(webView, CHALLENGE_JS) != "true") challengedAt = 0L
+                else if (challengedAt == 0L) challengedAt = now
+                else if (now - challengedAt > CHALLENGE_WAIT_MS) break
+            }
             delay(700L)
         }
         withContext(Dispatchers.Main) { destroyHidden() }
@@ -361,7 +399,7 @@ object FamilyPornHDBrowser {
      * Shows the real site full-screen so the user can tick the Cloudflare box.
      * Closes by itself once the page is through and a cf_clearance cookie exists.
      */
-    suspend fun solveInteractive(activity: Activity?): Boolean {
+    suspend fun solveInteractive(activity: Activity?, url: String = home()): Boolean {
         solving?.let { return it.await() }
         val result = solveLock.withLock {
             solving?.let { return@withLock it.await() }
@@ -369,7 +407,7 @@ object FamilyPornHDBrowser {
             val act = activity ?: FamilyPornHDSettings.currentActivity() ?: return@withLock false
             val d = CompletableDeferred<Boolean>()
             solving = d
-            withContext(Dispatchers.Main) { openSolver(act, d) }
+            withContext(Dispatchers.Main) { openSolver(act, d, url) }
             val ok = withTimeoutOrNull(5 * 60_000L) { d.await() } ?: false
             solving = null
             ok
@@ -384,7 +422,7 @@ object FamilyPornHDBrowser {
     }
 
     @SuppressLint("SetTextI18n")
-    private fun openSolver(act: Activity, done: CompletableDeferred<Boolean>) {
+    private fun openSolver(act: Activity, done: CompletableDeferred<Boolean>, url: String) {
         if (act.isFinishing) {
             done.complete(false); return
         }
@@ -468,9 +506,8 @@ object FamilyPornHDBrowser {
         }
         try {
             dialog.show()
-            com.watchuu.common.WatchuuCf.autoTap(wv) { finished }
             dialog.window?.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
-            loadSite(wv)
+            loadSite(wv, url)
             main.postDelayed(poll, 2000L)
         } catch (_: Throwable) {
             finish(false)
