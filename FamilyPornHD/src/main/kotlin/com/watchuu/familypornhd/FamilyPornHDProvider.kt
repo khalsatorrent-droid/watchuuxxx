@@ -39,7 +39,6 @@ class FamilyPornHDProvider : MainAPI() {
         val hasNext = items.isNotEmpty() &&
             doc.selectFirst("link[rel=next], .nav-links a.next, .g1-pagination a.next, a.g1-load-more[href]") != null
 
-        FamilyPornHDPosters.localize(items)
         return newHomePageResponse(request.name, items, hasNext = hasNext)
     }
 
@@ -47,7 +46,6 @@ class FamilyPornHDProvider : MainAPI() {
         val q = URLEncoder.encode(query.trim(), "UTF-8")
         val doc = Jsoup.parse(fetch("$mainUrl/?s=$q"))
         return doc.cards().mapNotNull { it.toSearchResult() }.distinctBy { it.url }
-            .also { FamilyPornHDPosters.localize(it) }
     }
 
     override suspend fun load(url: String): LoadResponse {
@@ -68,7 +66,7 @@ class FamilyPornHDProvider : MainAPI() {
             .filter { it.isNotBlank() }.distinct()
 
         return newMovieLoadResponse(title, url, TvType.NSFW, url) {
-            this.posterUrl = thumbnailOf(doc, poster)?.let { FamilyPornHDPosters.files(listOf(it))[it] ?: it }
+            this.posterUrl = FamilyPornHDPosters.address(thumbnailsOf(doc, poster))
             this.plot = plot
             this.tags = tags
         }.withPosterHeaders()
@@ -164,7 +162,7 @@ class FamilyPornHDProvider : MainAPI() {
         val a = selectFirst("h3 a, .entry-title a, a[rel=bookmark]") ?: return null
         val href = a.attr("href").takeIf { it.isNotBlank() } ?: return null
         val title = a.text().trim().ifBlank { a.attr("title").trim() }.takeIf { it.isNotBlank() } ?: return null
-        val poster = pickImage(this)
+        val poster = FamilyPornHDPosters.address(pickImages(this))
         return newMovieSearchResponse(title, fixUrl(href), TvType.NSFW) {
             this.posterUrl = poster
         }.withPosterHeaders()
@@ -208,7 +206,7 @@ class FamilyPornHDProvider : MainAPI() {
         RegexOption.IGNORE_CASE
     )
 
-    private fun pickImage(card: Element): String? {
+    private fun pickImages(card: Element): List<String> {
         val raw = mutableListOf<String>()
 
         card.select("img").forEach { img ->
@@ -231,7 +229,8 @@ class FamilyPornHDProvider : MainAPI() {
             .map { resolveImage(it) }
             .filter { it.isNotBlank() }
             .distinct()
-            .maxByOrNull { imageScore(it) }
+            .sortedByDescending { imageScore(it) }
+            .toList()
     }
 
     private fun resolveImage(url: String): String {
@@ -251,10 +250,10 @@ class FamilyPornHDProvider : MainAPI() {
     }
 
     /** The page's own thumbnail of the og:image, because that one is the full-size original. */
-    private fun thumbnailOf(doc: Element, original: String?): String? {
-        val base = original?.substringAfterLast('/')?.substringBeforeLast('.')?.takeIf { it.isNotBlank() } ?: return original
+    private fun thumbnailsOf(doc: Element, original: String?): List<String> {
+        val base = original?.substringAfterLast('/')?.substringBeforeLast('.')?.takeIf { it.isNotBlank() } ?: return listOfNotNull(original)
         return doc.select("img").filter { it.attr("srcset").contains("/$base-") || it.attr("data-srcset").contains("/$base-") }
-            .firstNotNullOfOrNull { pickImage(it) } ?: original
+            .flatMap { pickImages(it) }.plus(original).distinct()
     }
 
     private companion object {

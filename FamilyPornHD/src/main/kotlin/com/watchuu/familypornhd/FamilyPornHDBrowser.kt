@@ -256,34 +256,31 @@ object FamilyPornHDBrowser {
         return null
     }
 
-    /** Loads images inside the cleared page and hands each one to [onImage] as it arrives. */
-    suspend fun imagesViaPage(urls: List<String>, onImage: suspend (String, ByteArray) -> Unit) {
-        if (!ensure()) return
-        val wv = webView ?: return
+    /** Loads one image inside the cleared page; null when it is refused, broken or too slow. Call [ensure] first. */
+    suspend fun imageViaPage(url: String): ByteArray? {
+        val wv = webView ?: return null
         val key = "i" + System.nanoTime()
-        val list = org.json.JSONArray(urls).toString()
         eval(
             wv,
-            "(function(){window.$key={};$list.forEach(function(u,i){fetch(u,{credentials:'include'})" +
+            "(function(){fetch(${JSONObject.quote(url)},{credentials:'include'})" +
                 ".then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){" +
                 "if(b.type.indexOf('image/')!==0)throw 0;var f=new FileReader();" +
-                "f.onload=function(){window.$key[i]=f.result.split(',')[1]};f.readAsDataURL(b)})" +
-                ".catch(function(){window.$key[i]='-'})})})()"
+                "f.onload=function(){window.$key=f.result.split(',')[1]};f.readAsDataURL(b)})" +
+                ".catch(function(){window.$key='-'})})()"
         )
-        val waiting = urls.indices.toMutableSet()
         try {
-            while (waiting.isNotEmpty()) {
+            val end = System.currentTimeMillis() + 20_000L
+            while (System.currentTimeMillis() < end && webView === wv) {
                 lastUse = System.currentTimeMillis()
-                val ready = eval(wv, "Object.keys(window.$key||{}).join(',')")?.trim('"').orEmpty()
-                    .split(',').mapNotNull { it.toIntOrNull() }.filter { it in waiting }
-                for (i in ready) {
-                    waiting -= i
-                    val data = eval(wv, "window.$key[$i]")?.trim('"').orEmpty()
-                    if (data.length < 50) continue
-                    onImage(urls[i], android.util.Base64.decode(data.replace("\\/", "/"), android.util.Base64.DEFAULT))
+                val data = eval(wv, "window.$key||null")
+                if (data == null || data == "null") {
+                    delay(200L)
+                    continue
                 }
-                if (waiting.isNotEmpty()) delay(250L)
+                val text = data.trim('"').replace("\\/", "/")
+                return if (text.length < 50) null else android.util.Base64.decode(text, android.util.Base64.DEFAULT)
             }
+            return null
         } finally {
             main.post { runCatching { wv.evaluateJavascript("delete window.$key", null) } }
         }
