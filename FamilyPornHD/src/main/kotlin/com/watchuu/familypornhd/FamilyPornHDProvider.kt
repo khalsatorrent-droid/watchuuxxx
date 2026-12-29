@@ -39,6 +39,7 @@ class FamilyPornHDProvider : MainAPI() {
         val hasNext = items.isNotEmpty() &&
             doc.selectFirst("link[rel=next], .nav-links a.next, .g1-pagination a.next, a.g1-load-more[href]") != null
 
+        FamilyPornHDPosters.localize(items)
         return newHomePageResponse(request.name, items, hasNext = hasNext)
     }
 
@@ -46,6 +47,7 @@ class FamilyPornHDProvider : MainAPI() {
         val q = URLEncoder.encode(query.trim(), "UTF-8")
         val doc = Jsoup.parse(fetch("$mainUrl/?s=$q"))
         return doc.cards().mapNotNull { it.toSearchResult() }.distinctBy { it.url }
+            .also { FamilyPornHDPosters.localize(it) }
     }
 
     override suspend fun load(url: String): LoadResponse {
@@ -66,7 +68,7 @@ class FamilyPornHDProvider : MainAPI() {
             .filter { it.isNotBlank() }.distinct()
 
         return newMovieLoadResponse(title, url, TvType.NSFW, url) {
-            this.posterUrl = thumbnailOf(doc, poster)
+            this.posterUrl = thumbnailOf(doc, poster)?.let { FamilyPornHDPosters.files(listOf(it))[it] ?: it }
             this.plot = plot
             this.tags = tags
         }.withPosterHeaders()
