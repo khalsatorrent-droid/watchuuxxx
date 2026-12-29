@@ -66,7 +66,7 @@ class FamilyPornHDProvider : MainAPI() {
             .filter { it.isNotBlank() }.distinct()
 
         return newMovieLoadResponse(title, url, TvType.NSFW, url) {
-            this.posterUrl = poster
+            this.posterUrl = thumbnailOf(doc, poster)
             this.plot = plot
             this.tags = tags
         }.withPosterHeaders()
@@ -193,13 +193,14 @@ class FamilyPornHDProvider : MainAPI() {
      * the theme lazy-loads through a CDN, an image proxy or a differently named folder — the card
      * then renders with no artwork. This looks at the real image attributes first (data-src /
      * data-srcset / srcset / src, plus inline background-image), falls back to scanning the card,
-     * accepts absolute, protocol-relative and host-relative urls, and picks the largest candidate.
+     * accepts absolute, protocol-relative and host-relative urls, and picks a card-sized thumbnail:
+     * originals are slow. Names such as "x.png_-364x205.webp" must not be cut at ".png".
      */
     private val imgUrlRe = Regex(
-        """(?:(?:https?:)?//[^\s"',<>()\\]+?\.(?:jpe?g|png|webp|gif|avif)(?:\?[^\s"',<>()\\]*)?|/wp-content/[^\s"',<>()\\]+?\.(?:jpe?g|png|webp|gif|avif)(?:\?[^\s"',<>()\\]*)?)""",
+        """(?:(?:https?:)?//[^\s"',<>()\\]+?\.(?:jpe?g|png|webp|gif|avif)(?![\w.-])(?:\?[^\s"',<>()\\]*)?|/wp-content/[^\s"',<>()\\]+?\.(?:jpe?g|png|webp|gif|avif)(?![\w.-])(?:\?[^\s"',<>()\\]*)?)""",
         RegexOption.IGNORE_CASE
     )
-    private val sizeRe = Regex("""-(\d+)x(\d+)\.(?:jpe?g|png|webp|gif|avif)""", RegexOption.IGNORE_CASE)
+    private val sizeRe = Regex("""-(\d+)x(\d+)(?:-\d+)?\.(?:jpe?g|png|webp|gif|avif)""", RegexOption.IGNORE_CASE)
     private val junkImageRe = Regex(
         """favicon|cropped-|/logo|light-normal|avatar|spinner|placeholder|gravatar|/emoji/|blank\.|pixel""",
         RegexOption.IGNORE_CASE
@@ -241,11 +242,20 @@ class FamilyPornHDProvider : MainAPI() {
         }
     }
 
-    /** A sized thumbnail wins by area; an unsized url is usually the full-size original. */
+    /** Highest for the smallest thumbnail that still fills a card; an unsized url (the original) is last. */
     private fun imageScore(url: String): Int {
-        val m = sizeRe.find(url) ?: return 1_000_000
-        val w = m.groupValues[1].toIntOrNull() ?: 0
-        val h = m.groupValues[2].toIntOrNull() ?: 0
-        return w * h
+        val w = sizeRe.find(url)?.groupValues?.get(1)?.toIntOrNull() ?: return 0
+        return if (w >= CARD_WIDTH) 1_000_000 - w else w
+    }
+
+    /** The page's own thumbnail of the og:image, because that one is the full-size original. */
+    private fun thumbnailOf(doc: Element, original: String?): String? {
+        val base = original?.substringAfterLast('/')?.substringBeforeLast('.')?.takeIf { it.isNotBlank() } ?: return original
+        return doc.select("img").filter { it.attr("srcset").contains("/$base-") || it.attr("data-srcset").contains("/$base-") }
+            .firstNotNullOfOrNull { pickImage(it) } ?: original
+    }
+
+    private companion object {
+        const val CARD_WIDTH = 360
     }
 }
