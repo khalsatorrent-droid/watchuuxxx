@@ -6,7 +6,7 @@
 
 [![CloudStream](https://img.shields.io/badge/CloudStream-repository-blueviolet)](https://github.com/recloudstream/cloudstream)
 
-**30 extensions** · all marked NSFW
+**31 extensions** · all marked NSFW
 
 </div>
 
@@ -78,6 +78,7 @@ These extensions used to be in Watchuu. They get their updates from here now, so
 | UnusualPornX | unusualpornx.com |
 | XFantazy | xfantazy.com |
 | XVideoTube | x-video.tube |
+| XoxoDrama | xoxodrama.com |
 | xxx-tube | x-x-x.tube |
 | Youperv | youperv.com |
 
