@@ -598,5 +598,25 @@
         "iconUrl": "https://www.google.com/s2/favicons?domain=youperv.com&sz=%size%",
         "apiVersion": 1,
         "fileHash": "sha256-f7f4b7e67d739b545af401bbb7930590cfceb021be818f5e60ffa9b1760fa2f8"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/khalsatorrent-droid/watchuuxxx/builds/XoxoDrama.cs3",
+        "status": 1,
+        "version": 1,
+        "name": "XoxoDrama",
+        "internalName": "XoxoDrama",
+        "authors": [
+            "khalsatorrent-droid"
+        ],
+        "description": "Adult short dramas from XOXOdrama (xoxodrama.com) - home rows, categories, search and every episode with English subtitles",
+        "fileSize": 79172,
+        "repositoryUrl": "https://github.com/khalsatorrent-droid/watchuuxxx",
+        "language": "en",
+        "tvTypes": [
+            "NSFW"
+        ],
+        "iconUrl": "https://www.google.com/s2/favicons?domain=xoxodrama.com&sz=128",
+        "apiVersion": 1,
+        "fileHash": "sha256-155aa0af9b4671bb526bf400298610e7e36241f737ac2780a2ee1dce66b93a0d"
     }
 ]
