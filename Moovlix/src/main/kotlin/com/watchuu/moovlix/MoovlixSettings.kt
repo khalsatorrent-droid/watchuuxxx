@@ -11,7 +11,6 @@ import android.widget.CheckBox
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
-import android.widget.Toast
 import com.lagradost.cloudstream3.CommonActivity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -57,14 +56,6 @@ object MoovlixSettings {
 
     fun clearLogs() {
         synchronized(logBuffer) { logBuffer.clear() }
-    }
-
-    fun toast(msg: String) {
-        scope.launch(Dispatchers.Main) {
-            try {
-                CommonActivity.showToast(msg, Toast.LENGTH_LONG)
-            } catch (_: Throwable) {}
-        }
     }
 
     private fun dp(ctx: Context, v: Int) = (v * ctx.resources.displayMetrics.density).toInt()
@@ -141,15 +132,12 @@ object MoovlixSettings {
                 .setPositiveButton("Close", null)
                 .setNeutralButton("Clear") { _, _ ->
                     clearLogs()
-                    Toast.makeText(act, "Logs cleared", Toast.LENGTH_SHORT).show()
                 }
                 .setNegativeButton("Copy") { _, _ ->
                     try {
                         val clip = act.getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
                         clip.setPrimaryClip(android.content.ClipData.newPlainText("Moovlix Logs", logs))
-                        Toast.makeText(act, "Logs copied to clipboard", Toast.LENGTH_SHORT).show()
                     } catch (_: Throwable) {
-                        Toast.makeText(act, "Failed to copy", Toast.LENGTH_SHORT).show()
                     }
                 }
                 .show()
@@ -168,7 +156,6 @@ object MoovlixSettings {
             .setView(scroll)
             .setPositiveButton("Save") { _, _ ->
                 debugLog = cbDebug.isChecked
-                Toast.makeText(act, "Settings saved", Toast.LENGTH_SHORT).show()
             }
             .setNegativeButton("Close", null)
             .show()

@@ -370,9 +370,6 @@ object XVideoTubeBrowser {
             try { wv.stopLoading(); wv.destroy() } catch (_: Throwable) {}
             try { if (dialog.isShowing) dialog.dismiss() } catch (_: Throwable) {}
             done.complete(ok)
-            XVideoTubeSettings.toast(
-                if (ok) "XVideoTube: Cloudflare passed" else "XVideoTube: challenge not passed"
-            )
         }
 
         wv.webChromeClient = WebChromeClient()

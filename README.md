@@ -6,7 +6,7 @@
 
 [![CloudStream](https://img.shields.io/badge/CloudStream-repository-blueviolet)](https://github.com/recloudstream/cloudstream)
 
-**31 extensions** · all marked NSFW
+**32 extensions** · all marked NSFW
 
 </div>
 
@@ -65,6 +65,7 @@ These extensions used to be in Watchuu. They get their updates from here now, so
 | FullVideosPorn | fullvideosporn.com |
 | Hot Movies | porn-xp.eu |
 | Javct | javct.net |
+| Kiss18 | kiss18.vip |
 | LatestPornVideo | latestpornvideo.com |
 | MMSHunt | mmshunt.net |
 | Mmsvibex | mmsvibex.life |

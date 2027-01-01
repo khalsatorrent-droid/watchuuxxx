@@ -490,6 +490,14 @@ object FamilyPornHDBrowser {
         wv.webChromeClient = WebChromeClient()
         wv.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean = false
+
+            // Some internet providers answer with a wrong address for this site; the page then never
+            // loads, and the window stayed blank without a word.
+            override fun onReceivedError(view: WebView?, request: WebResourceRequest?, error: android.webkit.WebResourceError?) {
+                if (request?.isForMainFrame != true) return
+                info.text = "The site cannot be reached (${error?.description}). Your internet provider may block it: on this device " +
+                    "open Settings > Network > Private DNS, enter one.one.one.one, then try again."
+            }
         }
         root.addView(bar, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         root.addView(com.watchuu.common.WatchuuCf.solverView(act, wv), LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
@@ -512,7 +520,6 @@ object FamilyPornHDBrowser {
             } catch (_: Throwable) {
             }
             done.complete(ok)
-            FamilyPornHDSettings.toast(if (ok) "FamilyPornHD: Cloudflare passed" else "FamilyPornHD: Cloudflare not solved")
         }
 
         close.setOnClickListener { finish(hasClearance()) }

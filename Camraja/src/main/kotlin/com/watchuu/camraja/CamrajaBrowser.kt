@@ -368,9 +368,6 @@ object CamrajaBrowser {
             try { wv.stopLoading(); wv.destroy() } catch (_: Throwable) {}
             try { if (dialog.isShowing) dialog.dismiss() } catch (_: Throwable) {}
             done.complete(ok)
-            CamrajaSettings.toast(
-                if (ok) "Camraja: Cloudflare passed" else "Camraja: challenge not passed"
-            )
         }
 
         wv.webChromeClient = WebChromeClient()

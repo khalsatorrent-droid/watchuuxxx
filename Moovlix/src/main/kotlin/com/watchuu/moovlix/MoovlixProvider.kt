@@ -299,7 +299,6 @@ class MoovlixProvider : MainAPI() {
         val ok = emit(link, callback)
         MoovlixSettings.lastLinkReport = if (ok) "OK: $uid[$index] -> ${link.take(140)}"
         else "FAILED: no video link for $uid[$index]"
-        if (!ok) MoovlixSettings.toast("Moovlix: no video link for this episode")
         return ok
     }
 }

@@ -367,9 +367,6 @@ object PornxdayBrowser {
             try { wv.stopLoading(); wv.destroy() } catch (_: Throwable) {}
             try { if (dialog.isShowing) dialog.dismiss() } catch (_: Throwable) {}
             done.complete(ok)
-            PornxdaySettings.toast(
-                if (ok) "Pornxday: Cloudflare passed" else "Pornxday: challenge not passed"
-            )
         }
 
         wv.webChromeClient = WebChromeClient()

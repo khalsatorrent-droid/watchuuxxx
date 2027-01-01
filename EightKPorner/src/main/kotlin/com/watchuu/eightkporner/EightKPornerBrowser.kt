@@ -367,9 +367,6 @@ object EightKPornerBrowser {
             try { wv.stopLoading(); wv.destroy() } catch (_: Throwable) {}
             try { if (dialog.isShowing) dialog.dismiss() } catch (_: Throwable) {}
             done.complete(ok)
-            EightKPornerSettings.toast(
-                if (ok) "8KPorner: Cloudflare passed" else "8KPorner: challenge not passed"
-            )
         }
 
         wv.webChromeClient = WebChromeClient()

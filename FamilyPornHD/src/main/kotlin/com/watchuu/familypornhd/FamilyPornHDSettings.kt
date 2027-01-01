@@ -17,7 +17,6 @@ import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.ScrollView
 import android.widget.TextView
-import android.widget.Toast
 import com.lagradost.cloudstream3.CommonActivity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -89,15 +88,6 @@ object FamilyPornHDSettings {
     fun currentActivity(ctx: Context? = null): Activity? =
         (ctx as? Activity) ?: try { CommonActivity.activity } catch (_: Throwable) { null }
 
-    fun toast(msg: String) {
-        scope.launch(Dispatchers.Main) {
-            try {
-                CommonActivity.showToast(msg, Toast.LENGTH_LONG)
-            } catch (_: Throwable) {
-            }
-        }
-    }
-
     private fun dp(ctx: Context, v: Int) = (v * ctx.resources.displayMetrics.density).toInt()
 
     fun show(context: Context) {
@@ -161,12 +151,10 @@ object FamilyPornHDSettings {
                 val ok = FamilyPornHDBrowser.solveInteractive(act)
                 withContext(Dispatchers.Main) {
                     refreshStatus()
-                    Toast.makeText(act, if (ok) "Cloudflare passed" else "Not solved", Toast.LENGTH_SHORT).show()
                 }
             }
         })
         root.addView(button("Test connection") {
-            Toast.makeText(act, "Testing...", Toast.LENGTH_SHORT).show()
             scope.launch {
                 val msg = FamilyPornHDBrowser.test()
                 withContext(Dispatchers.Main) {
@@ -183,7 +171,6 @@ object FamilyPornHDSettings {
                 FamilyPornHDBrowser.reset(clearCookies = true)
                 withContext(Dispatchers.Main) {
                     refreshStatus()
-                    Toast.makeText(act, "Cookies cleared", Toast.LENGTH_SHORT).show()
                 }
             }
         })
@@ -243,7 +230,6 @@ object FamilyPornHDSettings {
                 manualCookie = etCookie.text.toString()
                 siteUrl = etUrl.text.toString()
                 scope.launch { FamilyPornHDBrowser.reset(clearCookies = false, uaChanged = uaChanged) }
-                Toast.makeText(act, "Saved - restart the app if the site URL changed", Toast.LENGTH_SHORT).show()
             }
             .setNegativeButton("Close", null)
             .show()
