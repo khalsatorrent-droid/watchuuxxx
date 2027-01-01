@@ -62,14 +62,14 @@
     {
         "url": "https://raw.githubusercontent.com/khalsatorrent-droid/watchuuxxx/builds/Camraja.cs3",
         "status": 1,
-        "version": 6,
+        "version": 7,
         "name": "Camraja",
         "internalName": "Camraja",
         "authors": [
             "khalsatorrent-droid"
         ],
         "description": "Webcam show recordings from camraja.com - paged latest, popular, most viewed, longest and tag rows, paged search, with a Cloudflare solver",
-        "fileSize": 96173,
+        "fileSize": 95512,
         "repositoryUrl": "https://github.com/khalsatorrent-droid/watchuuxxx",
         "language": "en",
         "tvTypes": [
@@ -77,7 +77,7 @@
         ],
         "iconUrl": "https://www.google.com/s2/favicons?domain=camraja.com&sz=%size%",
         "apiVersion": 1,
-        "fileHash": "sha256-c818380bdde1f13a6eedc4807a33f880eb50706c5e1939b5ba5412d799afb32c"
+        "fileHash": "sha256-5926fef88e9e00d974e75b0d3cc94258b1c6e0b2079fb68ba21ac8f1f891b4dc"
     },
     {
         "url": "https://raw.githubusercontent.com/khalsatorrent-droid/watchuuxxx/builds/Desihub.cs3",
@@ -182,14 +182,14 @@
     {
         "url": "https://raw.githubusercontent.com/khalsatorrent-droid/watchuuxxx/builds/EightKPorner.cs3",
         "status": 1,
-        "version": 6,
+        "version": 7,
         "name": "EightKPorner",
         "internalName": "EightKPorner",
         "authors": [
             "khalsatorrent-droid"
         ],
         "description": "HD videos from 8kporner.com - categories, search, with a Cloudflare bypass in settings",
-        "fileSize": 89360,
+        "fileSize": 88916,
         "repositoryUrl": "https://github.com/khalsatorrent-droid/watchuuxxx",
         "language": "en",
         "tvTypes": [
@@ -197,19 +197,19 @@
         ],
         "iconUrl": "https://www.google.com/s2/favicons?domain=8kporner.com&sz=%size%",
         "apiVersion": 1,
-        "fileHash": "sha256-1a93780269c15a494838aaa4bb60feaf726730ce0af6a3d4751a05a79f08090f"
+        "fileHash": "sha256-823c87dd5ddbd30a19594ef63f490251244e42724490087a8781ee5b23440c78"
     },
     {
         "url": "https://raw.githubusercontent.com/khalsatorrent-droid/watchuuxxx/builds/FamilyPornHD.cs3",
         "status": 1,
-        "version": 18,
+        "version": 19,
         "name": "FamilyPornHD",
         "internalName": "FamilyPornHD",
         "authors": [
             "khalsatorrent-droid"
         ],
         "description": "Family-themed HD videos from familypornhd.com - latest, categories and search",
-        "fileSize": 109025,
+        "fileSize": 108551,
         "repositoryUrl": "https://github.com/khalsatorrent-droid/watchuuxxx",
         "language": "en",
         "tvTypes": [
@@ -217,7 +217,7 @@
         ],
         "iconUrl": "https://familypornhd.com/wp-content/uploads/2024/07/cropped-favicon-192x192.png",
         "apiVersion": 1,
-        "fileHash": "sha256-32094376687bf4f0184d46248c563c127d92be62f3810bdf46dc588ef0d81be5"
+        "fileHash": "sha256-c2b97f07a312131bbb2acf4e56e7ea7f7276947775a93d3902fc36b60f903e51"
     },
     {
         "url": "https://raw.githubusercontent.com/khalsatorrent-droid/watchuuxxx/builds/Freeuseporn.cs3",
@@ -362,14 +362,14 @@
     {
         "url": "https://raw.githubusercontent.com/khalsatorrent-droid/watchuuxxx/builds/Moovlix.cs3",
         "status": 1,
-        "version": 5,
+        "version": 6,
         "name": "Moovlix",
         "internalName": "Moovlix",
         "authors": [
             "khalsatorrent-droid"
         ],
         "description": "Hindi web series, movies and reels from Moovlix (lumiaura.in) - all Membership/premium videos play without a subscription",
-        "fileSize": 68478,
+        "fileSize": 67948,
         "repositoryUrl": "https://github.com/khalsatorrent-droid/watchuuxxx",
         "language": "hi",
         "tvTypes": [
@@ -377,7 +377,7 @@
         ],
         "iconUrl": "https://www.google.com/s2/favicons?domain=moovlix.app&sz=128",
         "apiVersion": 1,
-        "fileHash": "sha256-215638256b2b1844b35476cb9d0da89b341c9ac37cfe3b31735172adc2f51baf"
+        "fileHash": "sha256-14423df1e09941f2ada348703aab10ba8c41d8a94e41a8a425ca6bb76034b9a3"
     },
     {
         "url": "https://raw.githubusercontent.com/khalsatorrent-droid/watchuuxxx/builds/Porneec.cs3",
@@ -402,14 +402,14 @@
     {
         "url": "https://raw.githubusercontent.com/khalsatorrent-droid/watchuuxxx/builds/Pornxday.cs3",
         "status": 1,
-        "version": 19,
+        "version": 20,
         "name": "Pornxday",
         "internalName": "Pornxday",
         "authors": [
             "khalsatorrent-droid"
         ],
         "description": "Videos from pornxday.com - latest, categories and search",
-        "fileSize": 97212,
+        "fileSize": 96636,
         "repositoryUrl": "https://github.com/khalsatorrent-droid/watchuuxxx",
         "language": "en",
         "tvTypes": [
@@ -417,7 +417,7 @@
         ],
         "iconUrl": "https://www.google.com/s2/favicons?domain=pornxday.com&sz=%size%",
         "apiVersion": 1,
-        "fileHash": "sha256-68bfcc862aeda2857b8b9017d0547605f4325ec2a230ce0e6baa06f0ce9de3f0"
+        "fileHash": "sha256-051dd5c447b9a048b58bd934961cc12f31785331688113933fe79a7cb92a4b9a"
     },
     {
         "url": "https://raw.githubusercontent.com/khalsatorrent-droid/watchuuxxx/builds/SuperJav.cs3",
@@ -542,14 +542,14 @@
     {
         "url": "https://raw.githubusercontent.com/khalsatorrent-droid/watchuuxxx/builds/XVideoTube.cs3",
         "status": 1,
-        "version": 13,
+        "version": 14,
         "name": "XVideoTube",
         "internalName": "XVideoTube",
         "authors": [
             "khalsatorrent-droid"
         ],
         "description": "Videos, albums and models from x-video.tube - latest, paged listings and search",
-        "fileSize": 93831,
+        "fileSize": 93247,
         "repositoryUrl": "https://github.com/khalsatorrent-droid/watchuuxxx",
         "language": "en",
         "tvTypes": [
@@ -557,7 +557,7 @@
         ],
         "iconUrl": "https://www.google.com/s2/favicons?domain=x-video.tube&sz=%size%",
         "apiVersion": 1,
-        "fileHash": "sha256-eeaef4f9f8b84394e81c1a384974468de841933a345d0976b3d2dc1170b09199"
+        "fileHash": "sha256-4b0b891ed83e73440e621a5212de46d8f673434848bc8032a7bd95c22ccb6451"
     },
     {
         "url": "https://raw.githubusercontent.com/khalsatorrent-droid/watchuuxxx/builds/XXXTube.cs3",
@@ -618,5 +618,25 @@
         "iconUrl": "https://www.google.com/s2/favicons?domain=xoxodrama.com&sz=128",
         "apiVersion": 1,
         "fileHash": "sha256-155aa0af9b4671bb526bf400298610e7e36241f737ac2780a2ee1dce66b93a0d"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/khalsatorrent-droid/watchuuxxx/builds/Kiss18.cs3",
+        "status": 1,
+        "version": 1,
+        "name": "Kiss18",
+        "internalName": "Kiss18",
+        "authors": [
+            "khalsatorrent-droid"
+        ],
+        "description": "Adult short dramas from Kiss18 (kiss18.vip) - newest and featured stories, search and every episode",
+        "fileSize": 66941,
+        "repositoryUrl": "https://github.com/khalsatorrent-droid/watchuuxxx",
+        "language": "en",
+        "tvTypes": [
+            "NSFW"
+        ],
+        "iconUrl": "https://www.google.com/s2/favicons?domain=kiss18.vip&sz=128",
+        "apiVersion": 1,
+        "fileHash": "sha256-db0ae2e37edf24512e2734e3a9de95643e6cae1062d3e53afdb11dfcb85f207f"
     }
 ]
