@@ -678,25 +678,5 @@
         "iconUrl": "https://www.google.com/s2/favicons?domain=clips4free.is&sz=%size%",
         "apiVersion": 1,
         "fileHash": "sha256-637531db143ff31db6c3df6c63b35d8d7b5dffdf650fcd839ba6ed27cc76f6de"
-    },
-    {
-        "url": "https://raw.githubusercontent.com/khalsatorrent-droid/watchuuxxx/builds/HypnoPorn.cs3",
-        "status": 1,
-        "version": 1,
-        "name": "HypnoPorn",
-        "internalName": "HypnoPorn",
-        "authors": [
-            "khalsatorrent-droid"
-        ],
-        "description": "Videos from hypnoporn.net",
-        "fileSize": 62206,
-        "repositoryUrl": "https://github.com/khalsatorrent-droid/watchuuxxx",
-        "language": "en",
-        "tvTypes": [
-            "NSFW"
-        ],
-        "iconUrl": "https://www.google.com/s2/favicons?domain=hypnoporn.net&sz=%size%",
-        "apiVersion": 1,
-        "fileHash": "sha256-1a1d819bcf49d6a8b4bd634a19296548b0b4f92a69d34e4880007d4c6f9acdb6"
     }
 ]
