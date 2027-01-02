@@ -2,8 +2,10 @@ package com.watchuu.fanxxx
 
 import com.lagradost.cloudstream3.*
 import com.lagradost.cloudstream3.utils.*
+import kotlinx.coroutines.CancellationException
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.RequestBody.Companion.toRequestBody
+import org.json.JSONObject
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Element
 
@@ -115,50 +117,66 @@ class FanXXXProvider : MainAPI() {
         callback: (ExtractorLink) -> Unit
     ): Boolean {
         val html = fetch(data) ?: return false
+        val embeds = Regex("""<iframe[^>]+src=["']([^"']+)["']""", RegexOption.IGNORE_CASE)
+            .findAll(html).map { it.groupValues[1] }
+            .map { if (it.startsWith("//")) "https:$it" else it }
+            .toList()
+        val download = Regex("""id="tracking-url"[^>]*href="(https?://morencius\.com)/file/(\w+)""")
+            .find(html)?.let { "${it.groupValues[1]}/v/${it.groupValues[2]}" }
 
-        val iframeSrc = Regex("""<iframe[^>]+src=["']([^"']+vidara\.[^"']+)["']""")
-            .find(html)?.groupValues?.get(1) ?: return false
+        var found = false
+        for (embed in (embeds + listOfNotNull(download)).distinct()) {
+            try {
+                found = when {
+                    embed.contains("vidara.") -> vidara(embed, callback)
+                    Abyss.isAbyss(embed) -> Abyss.links(embed, "$mainUrl/", name, callback)
+                    embed.contains("morencius.com") -> morencius(embed, callback)
+                    else -> false
+                } || found
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Throwable) {
+                // Try the next server.
+            }
+        }
+        return found
+    }
 
-        val filecode = iframeSrc.trimEnd('/').substringAfterLast('/')
-        if (filecode.isBlank()) return false
+    override fun getVideoInterceptor(extractorLink: ExtractorLink): okhttp3.Interceptor? =
+        Abyss.interceptor(extractorLink)
 
-        val vidaraHost = Regex("""https?://([^/]+)""").find(iframeSrc)?.groupValues?.get(1) ?: "vidara.so"
-
+    private suspend fun vidara(embed: String, callback: (ExtractorLink) -> Unit): Boolean {
+        val filecode = embed.substringBefore('?').trimEnd('/').substringAfterLast('/')
+        val origin = "https://" + embed.substringAfter("://").substringBefore('/')
         val resp = app.post(
-            "https://$vidaraHost/api/stream",
-            headers = mapOf(
-                "User-Agent" to userAgent(),
-                "Referer" to iframeSrc,
-                "Origin" to "https://$vidaraHost",
-                "Content-Type" to "application/json",
-                "Accept" to "*/*"
-            ),
+            "$origin/api/stream",
+            headers = mapOf("User-Agent" to UA, "Referer" to embed, "Origin" to origin),
             requestBody = """{"filecode":"$filecode","device":"android","codecs":[]}"""
                 .toRequestBody("application/json".toMediaType()),
             timeout = 30L
         ).text
-
-        val streamUrl = Regex(""""streaming_url"\s*:\s*"([^"]+)"""").find(resp)
-            ?.groupValues?.get(1) ?: return false
-
-        callback.invoke(
-            newExtractorLink(
-                source = name,
-                name = name,
-                url = streamUrl,
-                type = ExtractorLinkType.M3U8
-            ) {
-                this.referer = "https://$vidaraHost/"
-                this.quality = Qualities.Unknown.value
-                this.headers = mapOf(
-                    "Referer" to "https://$vidaraHost/",
-                    "User-Agent" to userAgent(),
-                    "Accept" to "*/*"
-                )
-            }
-        )
+        val stream = JSONObject(resp).optString("streaming_url").ifBlank { return false }
+        callback(hls("$name Vidara", stream, origin))
         return true
     }
+
+    private suspend fun morencius(embed: String, callback: (ExtractorLink) -> Unit): Boolean {
+        val origin = "https://" + embed.substringAfter("://").substringBefore('/')
+        val script = getAndUnpack(app.get(embed, referer = "$mainUrl/", headers = mapOf("User-Agent" to UA), timeout = 20L).text)
+        val links = Regex("""var\s+links\s*=\s*(\{.*?\})\s*;""", RegexOption.DOT_MATCHES_ALL)
+            .find(script)?.groupValues?.get(1)?.let { JSONObject(it) } ?: return false
+        val stream = listOf("hls4", "hls3", "hls2").firstNotNullOfOrNull { key -> links.optString(key).ifBlank { null } }
+            ?: return false
+        callback(hls("$name Morencius", if (stream.startsWith("/")) origin + stream else stream, origin))
+        return true
+    }
+
+    private suspend fun hls(label: String, url: String, origin: String) =
+        newExtractorLink(name, label, url, ExtractorLinkType.M3U8) {
+            this.referer = "$origin/"
+            this.quality = Qualities.Unknown.value
+            this.headers = mapOf("Origin" to origin, "User-Agent" to UA)
+        }
 
     companion object {
         const val UA = "Mozilla/5.0 (Linux; Android 16; SM-S911B Build/BP4A.251205.006) " +
