@@ -6,7 +6,7 @@
 
 [![CloudStream](https://img.shields.io/badge/CloudStream-repository-blueviolet)](https://github.com/recloudstream/cloudstream)
 
-**32 extensions** · all marked NSFW
+**34 extensions** · all marked NSFW
 
 </div>
 
@@ -55,12 +55,14 @@ These extensions used to be in Watchuu. They get their updates from here now, so
 | Beeg | beeg.porn |
 | Blu Movies | xxxparodyhd.net |
 | Camraja | camraja.com |
+| Clips4Free | clips4free.is |
 | Desihub | desihub.sh |
 | Desihub1net | desihub1.net |
 | Desihubskin | desihub.skin |
 | Desimaal | desimaal.live |
 | DropMMS | dropmms.com |
 | FamilyPornHD | FamilyPornHD |
+| FanXXX | fanxxx.org |
 | Freeuseporn | freeuseporn.com |
 | FullVideosPorn | fullvideosporn.com |
 | Hot Movies | porn-xp.eu |
