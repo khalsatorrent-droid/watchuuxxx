@@ -638,5 +638,65 @@
         "iconUrl": "https://www.google.com/s2/favicons?domain=kiss18.vip&sz=128",
         "apiVersion": 1,
         "fileHash": "sha256-db0ae2e37edf24512e2734e3a9de95643e6cae1062d3e53afdb11dfcb85f207f"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/khalsatorrent-droid/watchuuxxx/builds/FanXXX.cs3",
+        "status": 1,
+        "version": 1,
+        "name": "FanXXX",
+        "internalName": "FanXXX",
+        "authors": [
+            "khalsatorrent-droid"
+        ],
+        "description": "Videos from fanxxx.org - Chinese AV",
+        "fileSize": 60028,
+        "repositoryUrl": "https://github.com/khalsatorrent-droid/watchuuxxx",
+        "language": "en",
+        "tvTypes": [
+            "NSFW"
+        ],
+        "iconUrl": "https://www.google.com/s2/favicons?domain=fanxxx.org&sz=%size%",
+        "apiVersion": 1,
+        "fileHash": "sha256-c3f90a0d059b4c3aee225b6e2b5ec0a4184f93acf9566a97764ee725480657a8"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/khalsatorrent-droid/watchuuxxx/builds/Clips4Free.cs3",
+        "status": 1,
+        "version": 1,
+        "name": "Clips4Free",
+        "internalName": "Clips4Free",
+        "authors": [
+            "khalsatorrent-droid"
+        ],
+        "description": "Videos from clips4free.is",
+        "fileSize": 60225,
+        "repositoryUrl": "https://github.com/khalsatorrent-droid/watchuuxxx",
+        "language": "en",
+        "tvTypes": [
+            "NSFW"
+        ],
+        "iconUrl": "https://www.google.com/s2/favicons?domain=clips4free.is&sz=%size%",
+        "apiVersion": 1,
+        "fileHash": "sha256-637531db143ff31db6c3df6c63b35d8d7b5dffdf650fcd839ba6ed27cc76f6de"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/khalsatorrent-droid/watchuuxxx/builds/HypnoPorn.cs3",
+        "status": 1,
+        "version": 1,
+        "name": "HypnoPorn",
+        "internalName": "HypnoPorn",
+        "authors": [
+            "khalsatorrent-droid"
+        ],
+        "description": "Videos from hypnoporn.net",
+        "fileSize": 62206,
+        "repositoryUrl": "https://github.com/khalsatorrent-droid/watchuuxxx",
+        "language": "en",
+        "tvTypes": [
+            "NSFW"
+        ],
+        "iconUrl": "https://www.google.com/s2/favicons?domain=hypnoporn.net&sz=%size%",
+        "apiVersion": 1,
+        "fileHash": "sha256-1a1d819bcf49d6a8b4bd634a19296548b0b4f92a69d34e4880007d4c6f9acdb6"
     }
 ]
